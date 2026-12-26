@@ -1,0 +1,78 @@
+{
+  "name": "@sprinklenet/knowledge-spaces-connectors",
+  "version": "0.1.0",
+  "description": "Open TypeScript connector contracts and public-data source adapters for Knowledge Spaces",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./contracts": {
+      "types": "./dist/contracts.d.ts",
+      "import": "./dist/contracts.js",
+      "default": "./dist/contracts.js"
+    },
+    "./normalize": {
+      "types": "./dist/normalize.d.ts",
+      "import": "./dist/normalize.js",
+      "default": "./dist/normalize.js"
+    },
+    "./adapters/usaspending": {
+      "types": "./dist/adapters/usaspending.d.ts",
+      "import": "./dist/adapters/usaspending.js",
+      "default": "./dist/adapters/usaspending.js"
+    },
+    "./adapters/ecfr": {
+      "types": "./dist/adapters/ecfr.d.ts",
+      "import": "./dist/adapters/ecfr.js",
+      "default": "./dist/adapters/ecfr.js"
+    },
+    "./reference/memory-connectors": {
+      "types": "./dist/reference/memory-connectors.d.ts",
+      "import": "./dist/reference/memory-connectors.js",
+      "default": "./dist/reference/memory-connectors.js"
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SprinklenetAI/knowledge-spaces-connectors.git"
+  },
+  "homepage": "https://sprinklenet.com/developers/",
+  "bugs": {
+    "url": "https://github.com/SprinklenetAI/knowledge-spaces-connectors/issues"
+  },
+  "keywords": [
+    "knowledge-spaces",
+    "sprinklenet",
+    "connectors",
+    "usaspending",
+    "ecfr",
+    "ai-governance",
+    "typescript"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "verify": "bash scripts/verify-clean.sh",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}
